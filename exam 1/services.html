@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twins Vision Photography - Services</title>
+    <style>
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        nav {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            border-bottom: 2px solid white;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* ============================================
+           LAYOUT CONTAINERS
+           ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* ============================================
+           INTRO SECTION
+           ============================================ */
+        .intro {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           SERVICES GRID
+           ============================================ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* ============================================
+           SERVICE CARDS
+           ============================================ */
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #e94560;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Service Features List */
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+            font-weight: bold;
+        }
+
+        /* Service Pricing */
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e94560 0%, #d63450 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(233, 69, 96, 0.4);
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* ============================================
+           MEDIA QUERIES
+           ============================================ */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="active">HOME</a>
+        <a href="work.html">WORK ▾</a>
+        <a href="About.html">ABOUT</a>
+        <a href="services.html">SERVICES</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <h1>Twins Vision Photography</h1>
+        <p>Capturing Life's Precious Moments</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction -->
+        <div class="intro">
+            <h2>Our Photography Services</h2>
+            <p>We specialize in capturing authentic moments and creating timeless memories. From weddings to portraits, our professional team brings creativity and passion to every shoot.</p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <!-- Wedding Photography -->
+            <div class="service-card">
+                <div class="service-icon">💍</div>
+                <h3>Wedding Photography</h3>
+                <p>Make your special day unforgettable with our comprehensive wedding photography packages.</p>
+                <ul class="service-features">
+                    <li>Full day coverage</li>
+                    <li>Engagement shoot included</li>
+                    <li>High-resolution digital images</li>
+                    <li>Custom wedding album</li>
+                    <li>Two professional photographers</li>
+                </ul>
+                <div class="price">From Ugs 900000</div>
+                <a href="#contact" class="cta-button">Book Now</a>
+            </div>
+
+            <!-- Family Portraits -->
+            <div class="service-card">
+                <div class="service-icon">👨‍👩‍👧‍👦</div>
+                <h3>Family Portraits</h3>
+                <p>Preserve your family memories with beautiful, natural portraits that capture your unique bond.</p>
+                <ul class="service-features">
+                    <li>1-2 hour session</li>
+                    <li>Multiple location options</li>
+                    <li>Wardrobe consultation</li>
+                    <li>30+ edited photos</li>
+                    <li>Online gallery access</li>
+                </ul>
+                <div class="price">From Ugs450000</div>
+                <a href="#contact" class="cta-button">Book Now</a>
+            </div>
+
+            <!-- Event Photography -->
+            <div class="service-card">
+                <div class="service-icon">🎂</div>
+                <h3>Event Photography</h3>
+                <p>From birthdays to corporate events, we capture every special moment with professional quality.</p>
+                <ul class="service-features">
+                    <li>Up to 4 hours coverage</li>
+                    <li>Candid & posed shots</li>
+                    <li>Fast turnaround time</li>
+                    <li>100+ edited images</li>
+                    <li>Event highlight reel</li>
+                </ul>
+                <div class="price">From Ugs600000</div>
+                <a href="#contact" class="cta-button">Book Now</a>
+            </div>
+
+            <!-- Portrait Sessions -->
+            <div class="service-card">
+                <div class="service-icon">👤</div>
+                <h3>Portrait Sessions</h3>
+                <p>Professional headshots and personal portraits perfect for professionals and creatives.</p>
+                <ul class="service-features">
+                    <li>1 hour studio session</li>
+                    <li>Professional lighting setup</li>
+                    <li>Multiple outfit changes</li>
+                    <li>15+ retouched images</li>
+                    <li>Same-day viewing</li>
+                </ul>
+                <div class="price">From Ugs250000</div>
+                <a href="#contact" class="cta-button">Book Now</a>
+            </div>
+
+            <!-- Maternity & Newborn -->
+            <div class="service-card">
+                <div class="service-icon">🤰</div>
+                <h3>Maternity & Newborn</h3>
+                <p>Celebrate the journey of parenthood with tender maternity and newborn photography.</p>
+                <ul class="service-features">
+                    <li>Studio or outdoor sessions</li>
+                    <li>Props & accessories provided</li>
+                    <li>Patient & gentle approach</li>
+                    <li>25+ edited photos</li>
+                    <li>Beautiful keepsake prints</li>
+                </ul>
+                <div class="price">From Ugs280000</div>
+                <a href="#contact" class="cta-button">Book Now</a>
+            </div>
+
+            <!-- Commercial Photography -->
+            <div class="service-card">
+                <div class="service-icon">🏢</div>
+                <h3>Commercial Photography</h3>
+                <p>Elevate your brand with professional product and commercial photography services.</p>
+                <ul class="service-features">
+                    <li>Product photography</li>
+                    <li>Brand storytelling</li>
+                    <li>Location & studio options</li>
+                    <li>Full commercial rights</li>
+                    <li>Customized packages</li>
+                </ul>
+                <div class="price">Custom Quote</div>
+                <a href="#contact" class="cta-button">Get Quote</a>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Twins Vision Photography. All rights reserved.</p>
+        <p>Capturing moments, creating memories.</p>
+    </footer>
+</body>
+</html>
